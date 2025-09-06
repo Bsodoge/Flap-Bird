@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://qkpikrxepq81"]
+
+[ext_resource type="Script" uid="uid://s08wwf3x1m2a" path="res://pipe.gd" id="1_og227"]
+[ext_resource type="PackedScene" uid="uid://djpig2m0bn0i8" path="res://pipe.tscn" id="1_r1kwc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1kwc"]
+size = Vector2(27, 227)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_og227")
+
+[node name="top" parent="." instance=ExtResource("1_r1kwc")]
+position = Vector2(0, -904)
+
+[node name="bottom" parent="." instance=ExtResource("1_r1kwc")]
+
+[node name="score" type="Area2D" parent="."]
+position = Vector2(0, -495)
+scale = Vector2(1, 0.759998)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="score"]
+position = Vector2(0.5, 2.5)
+shape = SubResource("RectangleShape2D_r1kwc")

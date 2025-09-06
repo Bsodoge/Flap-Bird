@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://djpig2m0bn0i8"]
+
+[ext_resource type="Texture2D" uid="uid://d27bgixu41ed6" path="res://icon.svg" id="1_bepn3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78010"]
+size = Vector2(24.1104, 114.904)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" groups=["pipe"]]
+sync_to_physics = false
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.16132, -41.2176)
+scale = Vector2(0.199603, 5.29021)
+texture = ExtResource("1_bepn3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -40.7108)
+scale = Vector2(1.16132, 5.88823)
+shape = SubResource("RectangleShape2D_78010")
+metadata/_edit_group_ = true

@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3 uid="uid://brbem8nwb0mlq"]
+
+[ext_resource type="PackedScene" uid="uid://bcx7hl3qmkyr4" path="res://player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://cj1qnb70n4rtn" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://7eiwnu6b3vxj" path="res://hud.tscn" id="3_7jktm"]
+[ext_resource type="PackedScene" uid="uid://qkpikrxepq81" path="res://pipes.tscn" id="3_feb5d"]
+[ext_resource type="Texture2D" uid="uid://d27bgixu41ed6" path="res://icon.svg" id="4_fc0e3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feb5d"]
+size = Vector2(215, 2119)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc0e3"]
+size = Vector2(1163, 20)
+
+[node name="game" type="Node"]
+script = ExtResource("1_feb5d")
+pipes = ExtResource("3_feb5d")
+
+[node name="RigidBody2D" parent="." instance=ExtResource("1_80nbo")]
+position = Vector2(154, 334)
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(1417, 319)
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(-301, 335)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(97.5, 134.5)
+shape = SubResource("RectangleShape2D_feb5d")
+
+[node name="barrier" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="barrier"]
+position = Vector2(571.5, 0)
+shape = SubResource("RectangleShape2D_fc0e3")
+
+[node name="ground" type="StaticBody2D" parent="." groups=["ground"]]
+z_index = 1
+position = Vector2(0, 636)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ground"]
+position = Vector2(571.5, 0)
+shape = SubResource("RectangleShape2D_fc0e3")
+
+[node name="Sprite2D" type="Sprite2D" parent="ground"]
+position = Vector2(570, 13)
+scale = Vector2(9.09853, 0.319998)
+texture = ExtResource("4_fc0e3")
+
+[node name="HUD" parent="." instance=ExtResource("3_7jktm")]
+
+[connection signal="game_over" from="." to="HUD" method="_on_game_game_over"]
+[connection signal="body_entered" from="RigidBody2D" to="." method="_on_rigid_body_2d_body_entered"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
